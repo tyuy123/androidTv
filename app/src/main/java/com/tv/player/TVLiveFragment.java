@@ -5,8 +5,10 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.ListView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -22,6 +24,7 @@ public class TVLiveFragment extends Fragment {
 
     private ListView lvChannels;
     private TextView tvEmpty;
+    private Button btnReset;
     private TVChannelAdapter adapter;
     private List<TVChannel> channelList;
     private ChannelManager channelManager;
@@ -33,6 +36,7 @@ public class TVLiveFragment extends Fragment {
         
         lvChannels = view.findViewById(R.id.lvChannels);
         tvEmpty = view.findViewById(R.id.tvEmpty);
+        btnReset = view.findViewById(R.id.btnReset);
         
         channelManager = ChannelManager.getInstance(requireContext());
         channelList = channelManager.getChannels();
@@ -43,6 +47,27 @@ public class TVLiveFragment extends Fragment {
         lvChannels.setOnItemClickListener((parent, v, position, id) -> {
             TVChannel channel = channelList.get(position);
             playChannel(channel);
+        });
+        
+        btnReset.setOnClickListener(v -> {
+            channelManager.resetToDefault();
+            channelList = channelManager.getChannels();
+            adapter.updateData(channelList);
+            Toast.makeText(requireContext(), "已重置频道列表", Toast.LENGTH_SHORT).show();
+            
+            if (channelList == null || channelList.isEmpty()) {
+                showEmptyView();
+            } else {
+                hideEmptyView();
+            }
+        });
+        
+        btnReset.setOnFocusChangeListener((v, hasFocus) -> {
+            if (hasFocus) {
+                v.animate().scaleX(1.05f).scaleY(1.05f).setDuration(200).start();
+            } else {
+                v.animate().scaleX(1.0f).scaleY(1.0f).setDuration(200).start();
+            }
         });
         
         if (channelList == null || channelList.isEmpty()) {
@@ -77,6 +102,10 @@ public class TVLiveFragment extends Fragment {
         if (channelList != null) {
             channelList = channelManager.getChannels();
             adapter.updateData(channelList);
+            
+            if (lvChannels != null && channelList != null && !channelList.isEmpty()) {
+                lvChannels.requestFocus();
+            }
         }
     }
 }
