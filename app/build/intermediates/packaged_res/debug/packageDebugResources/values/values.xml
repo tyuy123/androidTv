@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="accent_color">#FF00BCD4</color>
+    <color name="background_dark">#FF121212</color>
+    <color name="black">#FF000000</color>
+    <color name="card_background">#FF1E1E1E</color>
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="selected_color">#FFFF5722</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="text_primary">#FFFFFFFF</color>
+    <color name="text_secondary">#FFB3B3B3</color>
+    <color name="white">#FFFFFFFF</color>
+    <string name="app_name">TV视频播放器</string>
+    <string name="channel_list">频道列表</string>
+    <string name="enter_url">输入视频地址</string>
+    <string name="error_network">网络连接错误</string>
+    <string name="error_playback">播放出错</string>
+    <string name="loading">加载中...</string>
+    <string name="local_video">本地视频</string>
+    <string name="network_video">网络视频</string>
+    <string name="no_channels">暂无频道数据</string>
+    <string name="no_videos_found">未找到视频文件</string>
+    <string name="play">播放</string>
+    <string name="select_video">选择视频</string>
+    <string name="tv_live">电视直播</string>
+    <style name="TVButton" parent="Widget.MaterialComponents.Button">
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:backgroundTint">@color/card_background</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:padding">16dp</item>
+    </style>
+    <style name="TVCard" parent="Widget.MaterialComponents.CardView">
+        <item name="cardBackgroundColor">@color/card_background</item>
+        <item name="cardCornerRadius">8dp</item>
+        <item name="cardElevation">4dp</item>
+    </style>
+    <style name="Theme.TVPlayer" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/purple_500</item>
+        <item name="colorPrimaryDark">@color/purple_700</item>
+        <item name="colorAccent">@color/accent_color</item>
+        <item name="android:windowBackground">@color/background_dark</item>
+        <item name="android:colorBackground">@color/background_dark</item>
+    </style>
+</resources>

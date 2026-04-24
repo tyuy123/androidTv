@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">TV视频播放器</string>
+    <string name="local_video">本地视频</string>
+    <string name="network_video">网络视频</string>
+    <string name="tv_live">电视直播</string>
+    <string name="select_video">选择视频</string>
+    <string name="no_videos_found">未找到视频文件</string>
+    <string name="enter_url">输入视频地址</string>
+    <string name="play">播放</string>
+    <string name="loading">加载中...</string>
+    <string name="error_playback">播放出错</string>
+    <string name="error_network">网络连接错误</string>
+    <string name="channel_list">频道列表</string>
+    <string name="no_channels">暂无频道数据</string>
+</resources>
