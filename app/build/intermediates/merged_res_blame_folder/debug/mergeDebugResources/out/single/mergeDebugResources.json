@@ -4,32 +4,48 @@
         "source": "com.tv.player.app-main-38:/mipmap-xxxhdpi/ic_launcher.xml"
     },
     {
-        "merged": "com.tv.player.app-debug-36:/layout_activity_main.xml.flat",
-        "source": "com.tv.player.app-main-38:/layout/activity_main.xml"
+        "merged": "C:\\Users\\Administrator\\.gradle\\daemon\\8.13\\com.tv.player.app-debug-36:\\layout_fragment_tv_live.xml.flat",
+        "source": "C:\\Users\\Administrator\\.gradle\\daemon\\8.13\\com.tv.player.app-main-38:\\layout\\fragment_tv_live.xml"
     },
     {
-        "merged": "com.tv.player.app-debug-36:/layout_fragment_network_video.xml.flat",
-        "source": "com.tv.player.app-main-38:/layout/fragment_network_video.xml"
+        "merged": "C:\\Users\\Administrator\\.gradle\\daemon\\8.13\\com.tv.player.app-debug-36:\\mipmap-xxxhdpi_ic_launcher.xml.flat",
+        "source": "C:\\Users\\Administrator\\.gradle\\daemon\\8.13\\com.tv.player.app-main-38:\\mipmap-xxxhdpi\\ic_launcher.xml"
     },
     {
-        "merged": "com.tv.player.app-debug-36:/layout_fragment_tv_live.xml.flat",
-        "source": "com.tv.player.app-main-38:/layout/fragment_tv_live.xml"
+        "merged": "C:\\Users\\Administrator\\.gradle\\daemon\\8.13\\com.tv.player.app-debug-36:\\mipmap-xhdpi_ic_launcher.xml.flat",
+        "source": "C:\\Users\\Administrator\\.gradle\\daemon\\8.13\\com.tv.player.app-main-38:\\mipmap-xhdpi\\ic_launcher.xml"
     },
     {
-        "merged": "com.tv.player.app-debug-36:/layout_fragment_local_video.xml.flat",
-        "source": "com.tv.player.app-main-38:/layout/fragment_local_video.xml"
+        "merged": "com.tv.player.app-debug-36:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.tv.player.app-main-38:/mipmap-anydpi-v26/ic_launcher.xml"
     },
     {
-        "merged": "com.tv.player.app-debug-36:/layout_activity_player.xml.flat",
-        "source": "com.tv.player.app-main-38:/layout/activity_player.xml"
+        "merged": "C:\\Users\\Administrator\\.gradle\\daemon\\8.13\\com.tv.player.app-debug-36:\\layout_fragment_network_video.xml.flat",
+        "source": "C:\\Users\\Administrator\\.gradle\\daemon\\8.13\\com.tv.player.app-main-38:\\layout\\fragment_network_video.xml"
     },
     {
-        "merged": "com.tv.player.app-debug-36:/drawable_ic_launcher_foreground.xml.flat",
-        "source": "com.tv.player.app-main-38:/drawable/ic_launcher_foreground.xml"
+        "merged": "C:\\Users\\Administrator\\.gradle\\daemon\\8.13\\com.tv.player.app-debug-36:\\drawable_ic_launcher_foreground.xml.flat",
+        "source": "C:\\Users\\Administrator\\.gradle\\daemon\\8.13\\com.tv.player.app-main-38:\\drawable\\ic_launcher_foreground.xml"
     },
     {
-        "merged": "com.tv.player.app-debug-36:/layout_item_video_list.xml.flat",
-        "source": "com.tv.player.app-main-38:/layout/item_video_list.xml"
+        "merged": "C:\\Users\\Administrator\\.gradle\\daemon\\8.13\\com.tv.player.app-debug-36:\\layout_activity_main.xml.flat",
+        "source": "C:\\Users\\Administrator\\.gradle\\daemon\\8.13\\com.tv.player.app-main-38:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\Administrator\\.gradle\\daemon\\8.13\\com.tv.player.app-debug-36:\\mipmap-mdpi_ic_launcher.xml.flat",
+        "source": "C:\\Users\\Administrator\\.gradle\\daemon\\8.13\\com.tv.player.app-main-38:\\mipmap-mdpi\\ic_launcher.xml"
+    },
+    {
+        "merged": "C:\\Users\\Administrator\\.gradle\\daemon\\8.13\\com.tv.player.app-debug-36:\\mipmap-hdpi_ic_launcher.xml.flat",
+        "source": "C:\\Users\\Administrator\\.gradle\\daemon\\8.13\\com.tv.player.app-main-38:\\mipmap-hdpi\\ic_launcher.xml"
+    },
+    {
+        "merged": "C:\\Users\\Administrator\\.gradle\\daemon\\8.13\\com.tv.player.app-debug-36:\\layout_item_video_list.xml.flat",
+        "source": "C:\\Users\\Administrator\\.gradle\\daemon\\8.13\\com.tv.player.app-main-38:\\layout\\item_video_list.xml"
+    },
+    {
+        "merged": "C:\\Users\\Administrator\\.gradle\\daemon\\8.13\\com.tv.player.app-debug-36:\\mipmap-xxhdpi_ic_launcher.xml.flat",
+        "source": "C:\\Users\\Administrator\\.gradle\\daemon\\8.13\\com.tv.player.app-main-38:\\mipmap-xxhdpi\\ic_launcher.xml"
     },
     {
         "merged": "com.tv.player.app-debug-36:/mipmap-xhdpi_ic_launcher.xml.flat",
@@ -44,7 +60,15 @@
         "source": "com.tv.player.app-main-38:/mipmap-xxhdpi/ic_launcher.xml"
     },
     {
+        "merged": "C:\\Users\\Administrator\\.gradle\\daemon\\8.13\\com.tv.player.app-debug-36:\\layout_fragment_local_video.xml.flat",
+        "source": "C:\\Users\\Administrator\\.gradle\\daemon\\8.13\\com.tv.player.app-main-38:\\layout\\fragment_local_video.xml"
+    },
+    {
         "merged": "com.tv.player.app-debug-36:/mipmap-mdpi_ic_launcher.xml.flat",
         "source": "com.tv.player.app-main-38:/mipmap-mdpi/ic_launcher.xml"
+    },
+    {
+        "merged": "C:\\Users\\Administrator\\.gradle\\daemon\\8.13\\com.tv.player.app-debug-36:\\layout_activity_player.xml.flat",
+        "source": "C:\\Users\\Administrator\\.gradle\\daemon\\8.13\\com.tv.player.app-main-38:\\layout\\activity_player.xml"
     }
 ]
