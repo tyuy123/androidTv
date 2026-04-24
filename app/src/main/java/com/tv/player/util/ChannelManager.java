@@ -44,33 +44,27 @@ public class ChannelManager {
     private List<TVChannel> getDefaultChannels() {
         List<TVChannel> defaultChannels = new ArrayList<>();
         
-        defaultChannels.add(new TVChannel("CCTV-1 综合", "http://39.135.34.150:8080/000000001001/PLTV/88888888/224/3221225831/index.m3u8", "央视"));
-        defaultChannels.add(new TVChannel("CCTV-2 财经", "http://39.135.34.150:8080/000000001001/PLTV/88888888/224/3221225832/index.m3u8", "央视"));
-        defaultChannels.add(new TVChannel("CCTV-3 综艺", "http://39.135.34.150:8080/000000001001/PLTV/88888888/224/3221225833/index.m3u8", "央视"));
-        defaultChannels.add(new TVChannel("CCTV-4 中文国际", "http://39.135.34.150:8080/000000001001/PLTV/88888888/224/3221225834/index.m3u8", "央视"));
-        defaultChannels.add(new TVChannel("CCTV-5 体育", "http://39.135.34.150:8080/000000001001/PLTV/88888888/224/3221225835/index.m3u8", "央视"));
-        defaultChannels.add(new TVChannel("CCTV-6 电影", "http://39.135.34.150:8080/000000001001/PLTV/88888888/224/3221225836/index.m3u8", "央视"));
-        defaultChannels.add(new TVChannel("CCTV-7 国防军事", "http://39.135.34.150:8080/000000001001/PLTV/88888888/224/3221225837/index.m3u8", "央视"));
-        defaultChannels.add(new TVChannel("CCTV-8 电视剧", "http://39.135.34.150:8080/000000001001/PLTV/88888888/224/3221225838/index.m3u8", "央视"));
-        defaultChannels.add(new TVChannel("CCTV-9 纪录", "http://39.135.34.150:8080/000000001001/PLTV/88888888/224/3221225839/index.m3u8", "央视"));
-        defaultChannels.add(new TVChannel("CCTV-10 科教", "http://39.135.34.150:8080/000000001001/PLTV/88888888/224/3221225840/index.m3u8", "央视"));
-        defaultChannels.add(new TVChannel("CCTV-11 戏曲", "http://39.135.34.150:8080/000000001001/PLTV/88888888/224/3221225841/index.m3u8", "央视"));
-        defaultChannels.add(new TVChannel("CCTV-12 社会与法", "http://39.135.34.150:8080/000000001001/PLTV/88888888/224/3221225842/index.m3u8", "央视"));
-        defaultChannels.add(new TVChannel("CCTV-13 新闻", "http://39.135.34.150:8080/000000001001/PLTV/88888888/224/3221225843/index.m3u8", "央视"));
-        defaultChannels.add(new TVChannel("CCTV-14 少儿", "http://39.135.34.150:8080/000000001001/PLTV/88888888/224/3221225844/index.m3u8", "央视"));
-        defaultChannels.add(new TVChannel("CCTV-15 音乐", "http://39.135.34.150:8080/000000001001/PLTV/88888888/224/3221225845/index.m3u8", "央视"));
+        defaultChannels.add(new TVChannel("Apple HLS 测试流", "https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8", "测试流"));
+        defaultChannels.add(new TVChannel("Mux HLS 测试流", "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8", "测试流"));
+        defaultChannels.add(new TVChannel("Big Buck Bunny HLS", "https://test-streams.mux.dev/pts_shift/master.m3u8", "测试流"));
+        defaultChannels.add(new TVChannel("DASH 测试流", "https://dash.akamaized.net/akamai/bbb_30fps/bbb_30fps.mpd", "测试流"));
+        defaultChannels.add(new TVChannel("Sintel (MP4)", "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4", "测试流"));
+        defaultChannels.add(new TVChannel("Tears of Steel (MP4)", "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4", "测试流"));
         
-        defaultChannels.add(new TVChannel("湖南卫视", "http://39.135.34.150:8080/000000001001/PLTV/88888888/224/3221225846/index.m3u8", "卫视"));
-        defaultChannels.add(new TVChannel("浙江卫视", "http://39.135.34.150:8080/000000001001/PLTV/88888888/224/3221225847/index.m3u8", "卫视"));
-        defaultChannels.add(new TVChannel("江苏卫视", "http://39.135.34.150:8080/000000001001/PLTV/88888888/224/3221225848/index.m3u8", "卫视"));
-        defaultChannels.add(new TVChannel("北京卫视", "http://39.135.34.150:8080/000000001001/PLTV/88888888/224/3221225849/index.m3u8", "卫视"));
-        defaultChannels.add(new TVChannel("东方卫视", "http://39.135.34.150:8080/000000001001/PLTV/88888888/224/3221225850/index.m3u8", "卫视"));
+        defaultChannels.add(new TVChannel("Big Buck Bunny", "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4", "开源视频"));
+        defaultChannels.add(new TVChannel("Elephants Dream", "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4", "开源视频"));
+        defaultChannels.add(new TVChannel("For Bigger Blazes", "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4", "开源视频"));
+        defaultChannels.add(new TVChannel("For Bigger Escapes", "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4", "开源视频"));
+        defaultChannels.add(new TVChannel("For Bigger Fun", "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4", "开源视频"));
+        defaultChannels.add(new TVChannel("For Bigger Joyrides", "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4", "开源视频"));
         
-        defaultChannels.add(new TVChannel("广东卫视", "http://39.135.34.150:8080/000000001001/PLTV/88888888/224/3221225851/index.m3u8", "卫视"));
-        defaultChannels.add(new TVChannel("山东卫视", "http://39.135.34.150:8080/000000001001/PLTV/88888888/224/3221225852/index.m3u8", "卫视"));
-        defaultChannels.add(new TVChannel("天津卫视", "http://39.135.34.150:8080/000000001001/PLTV/88888888/224/3221225853/index.m3u8", "卫视"));
-        defaultChannels.add(new TVChannel("重庆卫视", "http://39.135.34.150:8080/000000001001/PLTV/88888888/224/3221225854/index.m3u8", "卫视"));
-        defaultChannels.add(new TVChannel("安徽卫视", "http://39.135.34.150:8080/000000001001/PLTV/88888888/224/3221225855/index.m3u8", "卫视"));
+        defaultChannels.add(new TVChannel("4K 测试流 (Sintel)", "https://bitdash-a.akamaihd.net/content/sintel/hls/playlist.m3u8", "高清测试"));
+        defaultChannels.add(new TVChannel("高清测试流", "https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8", "高清测试"));
+        defaultChannels.add(new TVChannel("多码率测试流", "https://bitdash-a.akamaihd.net/content/MI201109210084_1/m3u8s/f08e80da-bf1d-4e3d-8899-f0f6155f6efa.m3u8", "高清测试"));
+        
+        defaultChannels.add(new TVChannel("Shaka Player 演示", "https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/hls.m3u8", "演示视频"));
+        defaultChannels.add(new TVChannel("Sintel HLS", "https://bitdash-a.akamaihd.net/content/sintel/hls/playlist.m3u8", "演示视频"));
+        defaultChannels.add(new TVChannel("Tears of Steel HLS", "https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8", "演示视频"));
         
         return defaultChannels;
     }
@@ -92,6 +86,11 @@ public class ChannelManager {
             channels.remove(channel);
             saveChannels();
         }
+    }
+
+    public void resetToDefault() {
+        channels = getDefaultChannels();
+        saveChannels();
     }
 
     private List<TVChannel> loadChannels() {
