@@ -3,8 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="24dp"
-    android:gravity="center_horizontal">
+    android:padding="24dp">
 
     <TextView
         android:id="@+id/tvTitle"
@@ -14,7 +13,7 @@
         android:textColor="@color/text_primary"
         android:textSize="24sp"
         android:textStyle="bold"
-        android:layout_marginBottom="32dp" />
+        android:layout_marginBottom="16dp" />
 
     <TextView
         android:layout_width="match_parent"
@@ -35,16 +34,61 @@
         android:inputType="textUri"
         android:maxLines="3"
         android:padding="16dp"
-        android:layout_marginBottom="24dp" />
-
-    <Button
-        android:id="@+id/btnPlay"
-        style="@style/TVButton"
-        android:layout_width="200dp"
-        android:layout_height="wrap_content"
-        android:text="@string/play"
-        android:textStyle="bold"
+        android:layout_marginBottom="16dp"
         android:focusable="true"
-        android:clickable="true" />
+        android:focusableInTouchMode="true"
+        android:clickable="true"
+        android:nextFocusDown="@id/btnPlay" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginBottom="16dp">
+
+        <Button
+            android:id="@+id/btnPlay"
+            style="@style/TVButton"
+            android:layout_width="160dp"
+            android:layout_height="wrap_content"
+            android:text="@string/play"
+            android:textStyle="bold"
+            android:focusable="true"
+            android:clickable="true"
+            android:nextFocusUp="@id/etUrl"
+            android:nextFocusDown="@id/lvPresetUrls" />
+
+        <Button
+            android:id="@+id/btnClear"
+            style="@style/TVButton"
+            android:layout_width="160dp"
+            android:layout_height="wrap_content"
+            android:text="清空"
+            android:textStyle="bold"
+            android:focusable="true"
+            android:clickable="true"
+            android:layout_marginStart="16dp"
+            android:nextFocusUp="@id/etUrl"
+            android:nextFocusDown="@id/lvPresetUrls" />
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="预置测试地址（选择后可直接播放）："
+        android:textColor="@color/text_secondary"
+        android:textSize="14sp"
+        android:layout_marginBottom="8dp" />
+
+    <ListView
+        android:id="@+id/lvPresetUrls"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/card_background"
+        android:divider="@color/text_secondary"
+        android:dividerHeight="1dp"
+        android:nextFocusUp="@id/btnPlay" />
 
 </LinearLayout>
