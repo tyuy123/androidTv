@@ -3,7 +3,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="24dp">
+    android:padding="24dp"
+    android:descendantFocusability="beforeDescendants">
 
     <TextView
         android:id="@+id/tvTitle"
@@ -13,7 +14,9 @@
         android:textColor="@color/text_primary"
         android:textSize="24sp"
         android:textStyle="bold"
-        android:layout_marginBottom="16dp" />
+        android:layout_marginBottom="16dp"
+        android:focusable="false"
+        android:clickable="false" />
 
     <TextView
         android:layout_width="match_parent"
@@ -21,13 +24,15 @@
         android:text="@string/enter_url"
         android:textColor="@color/text_secondary"
         android:textSize="16sp"
-        android:layout_marginBottom="8dp" />
+        android:layout_marginBottom="8dp"
+        android:focusable="false"
+        android:clickable="false" />
 
     <EditText
         android:id="@+id/etUrl"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="https://example.com/video.mp4"
+        android:hint="https://example.com/video.mp4 或 http://...index.m3u8"
         android:textColorHint="@color/text_secondary"
         android:textColor="@color/text_primary"
         android:backgroundTint="@color/accent_color"
@@ -36,16 +41,18 @@
         android:padding="16dp"
         android:layout_marginBottom="16dp"
         android:focusable="true"
-        android:focusableInTouchMode="true"
         android:clickable="true"
-        android:nextFocusDown="@id/btnPlay" />
+        android:nextFocusDown="@id/btnPlay"
+        android:nextFocusRight="@id/btnPlay" />
 
     <LinearLayout
+        android:id="@+id/buttonContainer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center"
-        android:layout_marginBottom="16dp">
+        android:layout_marginBottom="16dp"
+        android:focusable="false">
 
         <Button
             android:id="@+id/btnPlay"
@@ -57,7 +64,8 @@
             android:focusable="true"
             android:clickable="true"
             android:nextFocusUp="@id/etUrl"
-            android:nextFocusDown="@id/lvPresetUrls" />
+            android:nextFocusDown="@id/lvPresetUrls"
+            android:nextFocusRight="@id/btnClear" />
 
         <Button
             android:id="@+id/btnClear"
@@ -70,7 +78,8 @@
             android:clickable="true"
             android:layout_marginStart="16dp"
             android:nextFocusUp="@id/etUrl"
-            android:nextFocusDown="@id/lvPresetUrls" />
+            android:nextFocusDown="@id/lvPresetUrls"
+            android:nextFocusLeft="@id/btnPlay" />
     </LinearLayout>
 
     <TextView
@@ -79,7 +88,9 @@
         android:text="预置测试地址（选择后可直接播放）："
         android:textColor="@color/text_secondary"
         android:textSize="14sp"
-        android:layout_marginBottom="8dp" />
+        android:layout_marginBottom="8dp"
+        android:focusable="false"
+        android:clickable="false" />
 
     <ListView
         android:id="@+id/lvPresetUrls"
@@ -89,6 +100,8 @@
         android:background="@color/card_background"
         android:divider="@color/text_secondary"
         android:dividerHeight="1dp"
-        android:nextFocusUp="@id/btnPlay" />
+        android:focusable="true"
+        android:nextFocusUp="@id/btnPlay"
+        android:descendantFocusability="afterDescendants" />
 
 </LinearLayout>

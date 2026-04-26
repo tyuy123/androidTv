@@ -10,14 +10,23 @@
     <style name="TVButton" parent="Widget.MaterialComponents.Button">
         <item name="android:minHeight">56dp</item>
         <item name="android:textSize">18sp</item>
-        <item name="android:backgroundTint">@color/card_background</item>
-        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:backgroundTint">@color/selector_button_bg</item>
+        <item name="android:textColor">@color/selector_button_text</item>
         <item name="android:padding">16dp</item>
+        <item name="android:focusable">true</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusableInTouchMode">false</item>
     </style>
 
     <style name="TVCard" parent="Widget.MaterialComponents.CardView">
         <item name="cardBackgroundColor">@color/card_background</item>
         <item name="cardCornerRadius">8dp</item>
         <item name="cardElevation">4dp</item>
+    </style>
+
+    <style name="TVEditText" parent="Widget.MaterialComponents.TextInputLayout.FilledBox">
+        <item name="android:focusable">true</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusableInTouchMode">false</item>
     </style>
 </resources>
