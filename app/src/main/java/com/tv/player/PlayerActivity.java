@@ -2,6 +2,8 @@ package com.tv.player;
 
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
 import android.view.View;
 import android.widget.ProgressBar;
@@ -15,13 +17,21 @@ import androidx.media3.common.MediaItem;
 import androidx.media3.common.PlaybackException;
 import androidx.media3.common.Player;
 import androidx.media3.common.TrackGroup;
-import androidx.media3.common.TrackSelectionOverride;
-import androidx.media3.common.TrackSelectionParameters;
 import androidx.media3.common.Tracks;
+import androidx.media3.datasource.DefaultHttpDataSource;
+import androidx.media3.datasource.HttpDataSource;
+import androidx.media3.exoplayer.DefaultRenderersFactory;
 import androidx.media3.exoplayer.ExoPlayer;
+import androidx.media3.exoplayer.source.DefaultMediaSourceFactory;
+import androidx.media3.exoplayer.source.MediaSource;
+import androidx.media3.exoplayer.upstream.DefaultBandwidthMeter;
 import androidx.media3.ui.PlayerView;
 
+import com.tv.player.util.M3U8Parser;
+
 import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class PlayerActivity extends AppCompatActivity {
 
@@ -38,6 +48,8 @@ public class PlayerActivity extends AppCompatActivity {
     private String videoUri;
     private String videoTitle;
     private long playerStartTime;
+    private ExecutorService executorService;
+    private Handler mainHandler;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -45,6 +57,9 @@ public class PlayerActivity extends AppCompatActivity {
         setContentView(R.layout.activity_player);
 
         Log.d(TAG, "=== PlayerActivity onCreate ===");
+        
+        executorService = Executors.newSingleThreadExecutor();
+        mainHandler = new Handler(Looper.getMainLooper());
         
         playerView = findViewById(R.id.playerView);
         progressBar = findViewById(R.id.progressBar);
@@ -70,19 +85,110 @@ public class PlayerActivity extends AppCompatActivity {
         }
         
         playerStartTime = System.currentTimeMillis();
-        initializePlayer();
+        
+        if (M3U8Parser.isM3U8Url(videoUri)) {
+            Log.i(TAG, "检测到 HLS (M3U8) 格式");
+            parseAndPlayM3U8();
+        } else {
+            Log.i(TAG, "检测到普通视频格式");
+            initializePlayer(videoUri);
+        }
+    }
+    
+    private void parseAndPlayM3U8() {
+        Log.i(TAG, "=== 开始解析 M3U8 ===");
+        Log.i(TAG, "  - URL: " + videoUri);
+        
+        M3U8Parser.parseUrlAsync(videoUri, new M3U8Parser.M3U8ParseCallback() {
+            @Override
+            public void onSuccess(M3U8Parser.M3U8Info info) {
+                mainHandler.post(() -> {
+                    Log.i(TAG, "=== M3U8 解析成功 ===");
+                    Log.i(TAG, info.toString());
+                    
+                    if (info.isMasterPlaylist && info.videoTracks.size() > 0) {
+                        Log.i(TAG, "这是主播放列表，包含 " + info.videoTracks.size() + " 个视频轨道");
+                        for (int i = 0; i < info.videoTracks.size(); i++) {
+                            M3U8Parser.M3U8Track track = info.videoTracks.get(i);
+                            Log.i(TAG, "  轨道 " + (i + 1) + ": " + track);
+                        }
+                        
+                        M3U8Parser.M3U8Track selectedTrack = selectBestTrack(info.videoTracks);
+                        Log.i(TAG, "选择播放: " + selectedTrack);
+                        
+                        if (selectedTrack.url != null) {
+                            initializePlayer(selectedTrack.url);
+                        } else {
+                            Log.w(TAG, "轨道没有独立URL，使用原始URL");
+                            initializePlayer(videoUri);
+                        }
+                    } else {
+                        Log.i(TAG, "这是媒体播放列表，直接播放");
+                        initializePlayer(videoUri);
+                    }
+                });
+            }
+            
+            @Override
+            public void onError(String error) {
+                mainHandler.post(() -> {
+                    Log.w(TAG, "M3U8 解析失败: " + error + "，尝试直接播放");
+                    initializePlayer(videoUri);
+                });
+            }
+        });
+    }
+    
+    private M3U8Parser.M3U8Track selectBestTrack(List<M3U8Parser.M3U8Track> tracks) {
+        if (tracks == null || tracks.isEmpty()) return null;
+        
+        for (M3U8Parser.M3U8Track track : tracks) {
+            if (track.width >= 1920 || track.bandwidth >= 4000000) {
+                return track;
+            }
+        }
+        
+        for (M3U8Parser.M3U8Track track : tracks) {
+            if (track.width >= 1280 || track.bandwidth >= 2000000) {
+                return track;
+            }
+        }
+        
+        return tracks.get(0);
     }
 
-    private void initializePlayer() {
+    private void initializePlayer(String url) {
         Log.d(TAG, "=== 初始化播放器 ===");
-        Log.d(TAG, "  - URL: " + videoUri);
+        Log.d(TAG, "  - URL: " + url);
         
         progressBar.setVisibility(View.VISIBLE);
         tvError.setVisibility(View.GONE);
 
         try {
             Log.d(TAG, "  - 创建 ExoPlayer 实例...");
-            player = new ExoPlayer.Builder(this).build();
+            
+            DefaultBandwidthMeter bandwidthMeter = new DefaultBandwidthMeter.Builder(this)
+                    .setInitialBitrateEstimate(5_000_000)
+                    .build();
+            
+            HttpDataSource.Factory httpDataSourceFactory = new DefaultHttpDataSource.Factory()
+                    .setUserAgent("Mozilla/5.0 (Linux; Android 14; Android TV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
+                    .setAllowCrossProtocolRedirects(true)
+                    .setConnectTimeoutMs(15000)
+                    .setReadTimeoutMs(30000);
+            
+            MediaSource.Factory mediaSourceFactory = new DefaultMediaSourceFactory(this)
+                    .setDataSourceFactory(httpDataSourceFactory);
+            
+            DefaultRenderersFactory renderersFactory = new DefaultRenderersFactory(this)
+                    .setEnableDecoderFallback(true)
+                    .setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_PREFER);
+            
+            player = new ExoPlayer.Builder(this, renderersFactory)
+                    .setMediaSourceFactory(mediaSourceFactory)
+                    .setBandwidthMeter(bandwidthMeter)
+                    .build();
+            
             playerView.setPlayer(player);
             Log.d(TAG, "  - ExoPlayer 创建成功");
 
@@ -137,7 +243,7 @@ public class PlayerActivity extends AppCompatActivity {
                     long elapsed = System.currentTimeMillis() - playerStartTime;
                     Log.e(TAG, "=== 播放错误 ===");
                     Log.e(TAG, "  - 耗时: " + elapsed + "ms");
-                    Log.e(TAG, "  - 错误类型: " + error.errorCodeName);
+                    Log.e(TAG, "  - 错误类型: " + error.getErrorCodeName());
                     Log.e(TAG, "  - 错误代码: " + error.errorCode);
                     Log.e(TAG, "  - 错误消息: " + error.getMessage());
                     
@@ -178,6 +284,9 @@ public class PlayerActivity extends AppCompatActivity {
                             if (format.bitrate > 0) {
                                 Log.d(TAG, "      码率: " + format.bitrate + " bps");
                             }
+                            if (format.frameRate > 0) {
+                                Log.d(TAG, "      帧率: " + format.frameRate + " fps");
+                            }
                         }
                     }
                 }
@@ -192,8 +301,13 @@ public class PlayerActivity extends AppCompatActivity {
             });
 
             Log.d(TAG, "  - 创建 MediaItem...");
-            Uri uri = Uri.parse(videoUri);
-            MediaItem mediaItem = MediaItem.fromUri(uri);
+            Uri uri = Uri.parse(url);
+            
+            MediaItem.Builder mediaItemBuilder = new MediaItem.Builder()
+                    .setUri(uri)
+                    .setMimeType(M3U8Parser.isM3U8Url(url) ? C.MIME_TYPE_APPLICATION_M3U8 : null);
+            
+            MediaItem mediaItem = mediaItemBuilder.build();
             Log.d(TAG, "  - MediaItem URI: " + uri);
 
             Log.d(TAG, "  - 设置媒体项...");
@@ -284,7 +398,7 @@ public class PlayerActivity extends AppCompatActivity {
 
     private String formatDuration(long durationMs) {
         if (durationMs == C.TIME_UNSET) {
-            return "未设置";
+            return "未设置 (可能是直播流)";
         }
         long seconds = durationMs / 1000;
         long minutes = seconds / 60;
@@ -328,6 +442,11 @@ public class PlayerActivity extends AppCompatActivity {
     protected void onDestroy() {
         super.onDestroy();
         Log.d(TAG, "=== onDestroy - 释放播放器 ===");
+        
+        if (executorService != null && !executorService.isShutdown()) {
+            executorService.shutdown();
+        }
+        
         if (player != null) {
             player.release();
             player = null;
