@@ -304,8 +304,11 @@ public class PlayerActivity extends AppCompatActivity {
             Uri uri = Uri.parse(url);
             
             MediaItem.Builder mediaItemBuilder = new MediaItem.Builder()
-                    .setUri(uri)
-                    .setMimeType(M3U8Parser.isM3U8Url(url) ? C.MIME_TYPE_APPLICATION_M3U8 : null);
+                    .setUri(uri);
+            
+            if (M3U8Parser.isM3U8Url(url)) {
+                mediaItemBuilder.setMimeType("application/vnd.apple.mpegurl");
+            }
             
             MediaItem mediaItem = mediaItemBuilder.build();
             Log.d(TAG, "  - MediaItem URI: " + uri);
@@ -393,7 +396,7 @@ public class PlayerActivity extends AppCompatActivity {
                 msg = error.getMessage() != null ? error.getMessage() : "未知错误";
                 break;
         }
-        return msg + " (错误码: " + error.errorCodeName + ")";
+        return msg + " (错误码: " + error.errorCode + ")";
     }
 
     private String formatDuration(long durationMs) {
