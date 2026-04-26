@@ -1,0 +1,145 @@
+# Android Studio 项目标准 .gitignore 文件
+
+# 构建输出
+*.apk
+*.ap_
+*.aab
+*.aar
+*.dex
+*.class
+*.jar
+
+# 构建目录
+bin/
+gen/
+out/
+build/
+app/build/
+release/
+debug/
+
+# Gradle 文件
+.gradle/
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+
+# 本地配置文件（SDK 路径等）
+local.properties
+local.properties.template
+*.properties~
+
+# IDE 配置
+*.iml
+.idea/
+navigation/
+captures/
+.externalNativeBuild/
+.cxx/
+output-metadata.json
+app/output.json
+
+# 签名文件
+*.jks
+*.keystore
+*.p12
+*.pfx
+
+# 日志文件
+*.log
+log/
+logs/
+
+# ProGuard
+proguard/
+mapping.txt
+usage.txt
+seeds.txt
+dump.txt
+
+# Lint
+lint/
+lint-report.xml
+
+# Google Services
+google-services.json
+app/google-services.json
+
+# Room 数据库架构
+schemas/
+
+# Android Profiling
+*.hprof
+
+# Firebase
+app/google-services.json
+
+# Crashlytics
+com_crashlytics_build_id.xml
+com_crashlytics_export_strings.xml
+crashlytics-build.properties
+fabric.properties
+
+# Freeline
+freeline.py
+freeline/
+freeline_project_description.json
+
+# Fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots
+fastlane/test_output
+fastlane/readme.md
+fastlane/*.key
+fastlane/auth.json
+
+# Native 构建
+.externalNativeBuild/
+.cxx/
+*.so
+*.obj
+*.o
+
+# Version control
+vcs.xml
+
+# OS 自动生成文件
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# 其他 IDE
+.vs/
+.vscode/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+
+# 临时文件
+*.tmp
+*.temp
+*.bak
+*.backup
+*.old
+*.orig
+
+# 测试报告
+test-reports/
+test-report/
+reports/
+
+# 包管理
+*.lock
+!gradle-wrapper.properties
+
+# NDK
+obj/
+libs/
+jniLibs/
